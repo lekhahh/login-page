@@ -5,40 +5,16 @@
 <title>Login Page</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Arial,sans-serif;background:#001f3f;display:flex;justify-content:center;align-items:center;min-height:100vh;}
+body{font-family:Arial,sans-serif;background:#001f3f;display:flex;justify-content:center;align-items:center;min-height:100vh;flex-direction:column;}
+
+/* Clock */
+.clock-box{text-align:center;margin-bottom:20px;}
+.time{font-size:48px;font-weight:bold;color:white;letter-spacing:4px;text-shadow:0 0 20px rgba(0,180,216,0.8);}
+.date{font-size:16px;color:rgba(255,255,255,0.6);margin-top:5px;letter-spacing:2px;}
+
+/* Card */
 .card{background:white;padding:40px;border-radius:15px;width:350px;box-shadow:0 10px 40px rgba(0,0,0,0.3);}
 h2{text-align:center;color:#003566;margin-bottom:20px;}
 input{width:100%;padding:12px;margin:8px 0;border:2px solid #eee;border-radius:8px;font-size:15px;outline:none;display:block;}
 input:focus{border-color:#0096c7;}
-button{width:100%;padding:13px;background:#0096c7;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin-top:15px;}
-button:hover{background:#0077b6;}
-#msg{text-align:center;margin-top:12px;font-weight:bold;}
-.toggle{display:block;margin:15px auto 0;background:none;border:2px solid #0096c7;color:#0096c7;padding:8px 20px;border-radius:20px;cursor:pointer;font-size:14px;width:auto;}
-</style>
-</head>
-<body id="body">
-<div class="card">
-  <h2>🌊 Login</h2>
-  <input type="text" id="u" placeholder="👤 Username">
-  <input type="password" id="p" placeholder="🔑 Password">
-  <button onclick="check()">DIVE IN</button>
-  <p id="msg"></p>
-  <button class="toggle" onclick="toggleMode()">🌙 Dark Mode</button>
-</div>
-<script>
-let dark=false;
-function toggleMode(){
-  dark=!dark;
-  document.body.style.background=dark?'#000814':'#e0f7fa';
-  document.querySelector('.toggle').textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';
-}
-function check(){
-  var u=document.getElementById('u').value;
-  var p=document.getElementById('p').value;
-  var m=document.getElementById('msg');
-  if(u==='admin'&&p==='1234'){m.style.color='green';m.textContent='✅ Login Successful!';}
-  else{m.style.color='red';m.textContent='❌ Invalid Credentials!';}
-}
-</script>
-</body>
-</html>
+button.login-btn{width:100%;padding:13px;backgrou
