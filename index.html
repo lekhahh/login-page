@@ -4,32 +4,48 @@
 <meta charset="UTF-8">
 <title>Login Page</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+*{margin:0;padding:0;box-sizing:border-box;transition:all 0.3s ease;}
 body{font-family:'Segoe UI',sans-serif;background:#001f3f;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
+body.light{background:#e0f7fa;}
 canvas{position:fixed;top:0;left:0;z-index:0;}
+
+/* Toggle button */
+.toggle{position:fixed;top:20px;right:20px;z-index:10;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;padding:10px 18px;border-radius:30px;cursor:pointer;font-size:16px;backdrop-filter:blur(10px);}
+body.light .toggle{background:rgba(0,0,0,0.1);border-color:rgba(0,0,0,0.2);color:#333;}
+
 .card{position:relative;z-index:1;background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);padding:45px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);width:380px;box-shadow:0 25px 80px rgba(0,0,0,0.5);}
+body.light .card{background:rgba(255,255,255,0.7);border-color:rgba(0,0,0,0.1);box-shadow:0 25px 80px rgba(0,0,0,0.15);}
+
 h2{text-align:center;color:white;margin-bottom:8px;font-size:26px;letter-spacing:2px;}
+body.light h2{color:#003566;}
+
 .sub{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;margin-bottom:25px;}
+body.light .sub{color:rgba(0,0,0,0.4);}
+
 input{width:100%;padding:14px 16px;margin:10px 0;border:1px solid rgba(255,255,255,0.2);border-radius:10px;background:rgba(255,255,255,0.07);color:white;font-size:15px;outline:none;display:block;}
+body.light input{border-color:rgba(0,0,0,0.15);background:rgba(255,255,255,0.8);color:#333;}
 input::placeholder{color:rgba(255,255,255,0.4);}
-input:focus{border-color:#00b4d8;box-shadow:0 0 10px rgba(0,180,216,0.3);}
-button{width:100%;padding:14px;background:linear-gradient(135deg,#0096c7,#0077b6);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:20px;font-weight:bold;letter-spacing:1px;}
-button:hover{background:linear-gradient(135deg,#00b4d8,#0096c7);transform:translateY(-2px);}
+body.light input::placeholder{color:rgba(0,0,0,0.3);}
+input:focus{border-color:#00b4d8;}
+
+button.login-btn{width:100%;padding:14px;background:linear-gradient(135deg,#0096c7,#0077b6);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:20px;font-weight:bold;letter-spacing:1px;}
+body.light button.login-btn{background:linear-gradient(135deg,#0096c7,#0077b6);}
+button.login-btn:hover{opacity:0.9;transform:translateY(-2px);}
+
 #msg{text-align:center;margin-top:15px;font-weight:bold;font-size:14px;}
 </style>
 </head>
 <body>
+<button class="toggle" onclick="toggleMode()">☀️ Light Mode</button>
 <canvas id="c"></canvas>
 <div class="card">
   <h2>🌊 Login</h2>
   <p class="sub">WELCOME TO THE OCEAN</p>
   <input type="text" id="u" placeholder="👤 Username">
   <input type="password" id="p" placeholder="🔑 Password">
-  <button onclick="check()">DIVE IN</button>
+  <button class="login-btn" onclick="check()">DIVE IN</button>
   <p id="msg"></p>
 </div>
 <script>
-const canvas=document.getElementById('c');
-const ctx=canvas.getContext('2d');
-canvas.width=window.innerWidth;
-canv
+// Dark/Light toggle
+let isL
