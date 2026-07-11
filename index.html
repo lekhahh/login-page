@@ -1,32 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-    <h1>Login</h1>
-
-    <input type="text" placeholder="Enter Username"><br><br>
-
-    <input type="password" placeholder="Enter Password"><br><br>
-
-    <button onclick="checkLogin()">Login</button>
-    <script>
-        function checkLogin() {
-            var username = document.querySelector('input[type="text"]').value;
-            var password = document.querySelector('input[type="password"]').value;
-
-            if (username === "admin" && password === "1234") {
-                alert("Login Successful!");
-            } else {
-                alert("Wrong Username or Password");
-            }
-        }
-    </script>
-</body>
-
-</html>
+<meta charset="UTF-8">
+<title>Login Page</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    width: 350px;
+  }
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 28px;
+  }
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+  }
+ …
