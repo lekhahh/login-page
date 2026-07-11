@@ -7,17 +7,33 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{width:100%;height:100%;background:#001f3f;}
-body{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;font-family:Arial,sans-serif;}
+body{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;font-family:Arial,sans-serif;overflow:hidden;}
 .time{font-size:50px;font-weight:bold;color:white;letter-spacing:4px;margin-bottom:5px;text-align:center;}
 .date{font-size:16px;color:rgba(255,255,255,0.6);margin-bottom:25px;text-align:center;letter-spacing:2px;}
-.card{background:white;padding:40px;border-radius:15px;width:340px;box-shadow:0 10px 40px rgba(0,0,0,0.4);}
+.card{background:white;padding:40px;border-radius:15px;width:340px;box-shadow:0 10px 40px rgba(0,0,0,0.4);position:relative;z-index:10;}
 .card h2{text-align:center;color:#003566;margin-bottom:20px;font-size:22px;}
 .card input{width:100%;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:8px;font-size:15px;outline:none;}
 .card input:focus{border-color:#0096c7;}
+.pass-wrap{position:relative;}
+.pass-wrap input{padding-right:40px;}
+.eye-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;width:auto;margin:0;}
 .card .btn{width:100%;padding:13px;background:#0096c7;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer;margin-top:15px;font-weight:bold;}
 .card .btn:hover{background:#0077b6;}
 .card .toggle{width:100%;padding:10px;background:white;color:#0096c7;border:2px solid #0096c7;border-radius:8px;font-size:14px;cursor:pointer;margin-top:10px;}
 #msg{text-align:center;margin-top:12px;font-weight:bold;font-size:14px;}
+
+/* Confetti */
+.confetti-piece{position:fixed;width:10px;height:10px;top:-10px;border-radius:2px;animation:confettiFall linear forwards;}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+
+/* Success overlay */
+.success-msg{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:40px 60px;border-radius:20px;text-align:center;z-index:100;box-shadow:0 20px 60px rgba(0,0,0,0.5);animation:popIn 0.5s ease;}
+@keyframes popIn{0%{transform:translate(-50%,-50%) scale(0);}100%{transform:translate(-50%,-50%) scale(1);}}
+.success-msg h3{color:#003566;font-size:24px;margin-bottom:10px;}
+.success-msg p{color:#666;font-size:16px;}
 </style>
 </head>
 <body>
@@ -26,12 +42,23 @@ body{display:flex;flex-direction:column;justify-content:center;align-items:cente
 <div class="card">
   <h2>🌊 Login</h2>
   <input type="text" id="u" placeholder="👤 Username">
-  <input type="password" id="p" placeholder="🔑 Password">
+  <div class="pass-wrap">
+    <input type="password" id="p" placeholder="🔑 Password">
+    <button class="eye-btn" onclick="togglePass()">👁️</button>
+  </div>
   <button class="btn" onclick="check()">DIVE IN</button>
   <button class="toggle" onclick="toggleMode()">🌙 Dark Mode</button>
   <p id="msg"></p>
 </div>
+
+<!-- Success overlay -->
+<div class="success-msg" id="successBox">
+  <h3>🎉 Welcome!</h3>
+  <p>Login Successful!</p>
+</div>
+
 <script>
+// Clock
 function updateClock(){
   const n=new Date();
   document.getElementById('time').textContent=
@@ -45,18 +72,56 @@ function updateClock(){
 }
 setInterval(updateClock,1000);
 updateClock();
+
+// Dark/Light
 let dark=false;
 function toggleMode(){
   dark=!dark;
   document.body.style.background=dark?'#000814':'#e0f7fa';
   document.querySelector('.toggle').textContent=dark?'☀️ Light Mode':'🌙 Dark Mode';
 }
+
+// Show/Hide password
+function togglePass(){
+  const p=document.getElementById('p');
+  p.type=p.type==='password'?'text':'password';
+}
+
+// Confetti
+function launchConfetti(){
+  const colors=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff','#ff9a3c','#ffffff'];
+  for(let i=0;i<120;i++){
+    const c=document.createElement('div');
+    c.classList.add('confetti-piece');
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.width=(Math.random()*10+5)+'px';
+    c.style.height=(Math.random()*10+5)+'px';
+    c.style.animationDuration=(Math.random()*2+1.5)+'s';
+    c.style.animationDelay=(Math.random()*1)+'s';
+    c.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// Login check
 function check(){
   var u=document.getElementById('u').value;
   var p=document.getElementById('p').value;
   var m=document.getElementById('msg');
-  if(u==='admin'&&p==='1234'){m.style.color='green';m.textContent='✅ Login Successful!';}
-  else{m.style.color='red';m.textContent='❌ Invalid Credentials!';}
+  if(u==='admin'&&p==='1234'){
+    m.style.color='green';
+    m.textContent='✅ Login Successful!';
+    launchConfetti();
+    document.getElementById('successBox').style.display='block';
+    setTimeout(()=>{
+      document.getElementById('successBox').style.display='none';
+    },3000);
+  } else {
+    m.style.color='red';
+    m.textContent='❌ Invalid Credentials!';
+  }
 }
 </script>
 </body>
