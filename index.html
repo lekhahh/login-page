@@ -4,35 +4,31 @@
 <meta charset="UTF-8">
 <title>Login Page</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-  }
-  .card {
-    background: white;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    width: 350px;
-  }
-  h2 {
-    text-align: center;
-    color: #333;
-    margin-bottom: 25px;
-    font-size: 28px;
-  }
-  input {
-    width: 100%;
-    padding: 12px 15px;
-    margin: 10px 0;
-    border: 2px solid #eee;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-  }
- …
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;justify-content:center;align-items:center;height:100vh;}
+.card{background:white;padding:40px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);width:350px;}
+h2{text-align:center;color:#333;margin-bottom:25px;}
+input{width:100%;padding:12px;margin:10px 0;border:2px solid #eee;border-radius:10px;font-size:15px;outline:none;display:block;}
+button{width:100%;padding:13px;background:#667eea;color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:15px;}
+#msg{text-align:center;margin-top:15px;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>🔐 Login</h2>
+<input type="text" id="u" placeholder="Enter Username">
+<input type="password" id="p" placeholder="Enter Password">
+<button onclick="check()">Login</button>
+<p id="msg"></p>
+</div>
+<script>
+function check(){
+var u=document.getElementById('u').value;
+var p=document.getElementById('p').value;
+var m=document.getElementById('msg');
+if(u==='admin'&&p==='1234'){m.style.color='green';m.textContent='✅ Login Successful!';}
+else{m.style.color='red';m.textContent='❌ Invalid Credentials!';}
+}
+</script>
+</body>
+</html>
