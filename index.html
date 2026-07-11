@@ -5,14 +5,13 @@
 <title>Login Page</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Arial,sans-serif;background:#0f0c29;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
+body{font-family:Arial,sans-serif;background:#1a1a2e;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
 canvas{position:fixed;top:0;left:0;z-index:0;}
-.card{position:relative;z-index:1;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);padding:40px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);width:350px;box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+.card{position:relative;z-index:1;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);padding:40px;border-radius:20px;border:1px solid rgba(255,255,255,0.3);width:350px;}
 h2{text-align:center;color:white;margin-bottom:25px;font-size:26px;}
 input{width:100%;padding:12px;margin:10px 0;border:none;border-bottom:2px solid rgba(255,255,255,0.5);background:transparent;color:white;font-size:15px;outline:none;display:block;}
-input::placeholder{color:rgba(255,255,255,0.6);}
+input::placeholder{color:rgba(255,255,255,0.7);}
 button{width:100%;padding:13px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:20px;}
-button:hover{opacity:0.9;}
 #msg{text-align:center;margin-top:15px;font-weight:bold;color:white;}
 </style>
 </head>
@@ -26,49 +25,51 @@ button:hover{opacity:0.9;}
   <p id="msg"></p>
 </div>
 <script>
-// Bubble animation
 const canvas=document.getElementById('c');
 const ctx=canvas.getContext('2d');
 canvas.width=window.innerWidth;
 canvas.height=window.innerHeight;
+
 const bubbles=[];
-for(let i=0;i<80;i++){
+const colors=['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#c77dff','#ffffff'];
+
+for(let i=0;i<60;i++){
   bubbles.push({
     x:Math.random()*canvas.width,
     y:Math.random()*canvas.height,
-    r:Math.random()*6+2,
+    r:Math.random()*20+10,
     dx:Math.random()*1-0.5,
-    dy:Math.random()*-1.5-0.3,
-    alpha:Math.random()*0.5+0.2
+    dy:Math.random()*-1.5-0.5,
+    color:colors[Math.floor(Math.random()*colors.length)],
+    alpha:Math.random()*0.4+0.2
   });
 }
+
 function animate(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
-  // Background gradient
-  const grad=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
-  grad.addColorStop(0,'#0f0c29');
-  grad.addColorStop(0.5,'#302b63');
-  grad.addColorStop(1,'#24243e');
-  ctx.fillStyle=grad;
+  ctx.fillStyle='#1a1a2e';
   ctx.fillRect(0,0,canvas.width,canvas.height);
+
   bubbles.forEach(b=>{
     ctx.beginPath();
     ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
-    ctx.fillStyle=rgba(255,255,255,${b.alpha});
+    ctx.strokeStyle=b.color;
+    ctx.lineWidth=2;
+    ctx.globalAlpha=b.alpha;
+    ctx.stroke();
+    ctx.globalAlpha=b.alpha*0.3;
+    ctx.fillStyle=b.color;
     ctx.fill();
+    ctx.globalAlpha=1;
     b.x+=b.dx;
     b.y+=b.dy;
-    if(b.y<-10)b.y=canvas.height+10;
+    if(b.y+b.r<0){b.y=canvas.height+b.r;b.x=Math.random()*canvas.width;}
     if(b.x<0||b.x>canvas.width)b.dx*=-1;
   });
   requestAnimationFrame(animate);
 }
 animate();
-window.addEventListener('resize',()=>{
-  canvas.width=window.innerWidth;
-  canvas.height=window.innerHeight;
-});
-// Login check
+
 function check(){
   var u=document.getElementById('u').value;
   var p=document.getElementById('p').value;
