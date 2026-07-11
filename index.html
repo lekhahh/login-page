@@ -5,29 +5,76 @@
 <title>Login Page</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;justify-content:center;align-items:center;height:100vh;}
-.card{background:white;padding:40px;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);width:350px;}
-h2{text-align:center;color:#333;margin-bottom:25px;}
-input{width:100%;padding:12px;margin:10px 0;border:2px solid #eee;border-radius:10px;font-size:15px;outline:none;display:block;}
-button{width:100%;padding:13px;background:#667eea;color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:15px;}
-#msg{text-align:center;margin-top:15px;font-weight:bold;}
+body{font-family:Arial,sans-serif;background:#0f0c29;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
+canvas{position:fixed;top:0;left:0;z-index:0;}
+.card{position:relative;z-index:1;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);padding:40px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);width:350px;box-shadow:0 20px 60px rgba(0,0,0,0.5);}
+h2{text-align:center;color:white;margin-bottom:25px;font-size:26px;}
+input{width:100%;padding:12px;margin:10px 0;border:none;border-bottom:2px solid rgba(255,255,255,0.5);background:transparent;color:white;font-size:15px;outline:none;display:block;}
+input::placeholder{color:rgba(255,255,255,0.6);}
+button{width:100%;padding:13px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:20px;}
+button:hover{opacity:0.9;}
+#msg{text-align:center;margin-top:15px;font-weight:bold;color:white;}
 </style>
 </head>
 <body>
+<canvas id="c"></canvas>
 <div class="card">
-<h2>🔐 Login</h2>
-<input type="text" id="u" placeholder="Enter Username">
-<input type="password" id="p" placeholder="Enter Password">
-<button onclick="check()">Login</button>
-<p id="msg"></p>
+  <h2>🔐 Login</h2>
+  <input type="text" id="u" placeholder="Enter Username">
+  <input type="password" id="p" placeholder="Enter Password">
+  <button onclick="check()">Login</button>
+  <p id="msg"></p>
 </div>
 <script>
+// Bubble animation
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+const bubbles=[];
+for(let i=0;i<80;i++){
+  bubbles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*6+2,
+    dx:Math.random()*1-0.5,
+    dy:Math.random()*-1.5-0.3,
+    alpha:Math.random()*0.5+0.2
+  });
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // Background gradient
+  const grad=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  grad.addColorStop(0,'#0f0c29');
+  grad.addColorStop(0.5,'#302b63');
+  grad.addColorStop(1,'#24243e');
+  ctx.fillStyle=grad;
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  bubbles.forEach(b=>{
+    ctx.beginPath();
+    ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    ctx.fillStyle=rgba(255,255,255,${b.alpha});
+    ctx.fill();
+    b.x+=b.dx;
+    b.y+=b.dy;
+    if(b.y<-10)b.y=canvas.height+10;
+    if(b.x<0||b.x>canvas.width)b.dx*=-1;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+window.addEventListener('resize',()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+// Login check
 function check(){
-var u=document.getElementById('u').value;
-var p=document.getElementById('p').value;
-var m=document.getElementById('msg');
-if(u==='admin'&&p==='1234'){m.style.color='green';m.textContent='✅ Login Successful!';}
-else{m.style.color='red';m.textContent='❌ Invalid Credentials!';}
+  var u=document.getElementById('u').value;
+  var p=document.getElementById('p').value;
+  var m=document.getElementById('msg');
+  if(u==='admin'&&p==='1234'){m.style.color='#90EE90';m.textContent='✅ Login Successful!';}
+  else{m.style.color='#FF6B6B';m.textContent='❌ Invalid Credentials!';}
 }
 </script>
 </body>
