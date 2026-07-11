@@ -5,107 +5,31 @@
 <title>Login Page</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Arial,sans-serif;background:#0a0a1a;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
+body{font-family:'Segoe UI',sans-serif;background:#001f3f;display:flex;justify-content:center;align-items:center;height:100vh;overflow:hidden;}
 canvas{position:fixed;top:0;left:0;z-index:0;}
-.card{position:relative;z-index:1;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);padding:40px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);width:350px;box-shadow:0 20px 60px rgba(0,0,0,0.5);}
-h2{text-align:center;color:white;margin-bottom:25px;font-size:26px;}
-input{width:100%;padding:12px;margin:10px 0;border:none;border-bottom:2px solid rgba(255,255,255,0.4);background:transparent;color:white;font-size:15px;outline:none;display:block;}
-input::placeholder{color:rgba(255,255,255,0.6);}
-button{width:100%;padding:13px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:20px;}
-button:hover{opacity:0.9;transform:scale(1.02);}
-#msg{text-align:center;margin-top:15px;font-weight:bold;color:white;}
+.card{position:relative;z-index:1;background:rgba(255,255,255,0.08);backdrop-filter:blur(20px);padding:45px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);width:380px;box-shadow:0 25px 80px rgba(0,0,0,0.5);}
+h2{text-align:center;color:white;margin-bottom:8px;font-size:26px;letter-spacing:2px;}
+.sub{text-align:center;color:rgba(255,255,255,0.5);font-size:12px;margin-bottom:25px;}
+input{width:100%;padding:14px 16px;margin:10px 0;border:1px solid rgba(255,255,255,0.2);border-radius:10px;background:rgba(255,255,255,0.07);color:white;font-size:15px;outline:none;display:block;}
+input::placeholder{color:rgba(255,255,255,0.4);}
+input:focus{border-color:#00b4d8;box-shadow:0 0 10px rgba(0,180,216,0.3);}
+button{width:100%;padding:14px;background:linear-gradient(135deg,#0096c7,#0077b6);color:white;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin-top:20px;font-weight:bold;letter-spacing:1px;}
+button:hover{background:linear-gradient(135deg,#00b4d8,#0096c7);transform:translateY(-2px);}
+#msg{text-align:center;margin-top:15px;font-weight:bold;font-size:14px;}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="card">
-  <h2>✨ Login</h2>
-  <input type="text" id="u" placeholder="Enter Username">
-  <input type="password" id="p" placeholder="Enter Password">
-  <button onclick="check()">Login</button>
+  <h2>🌊 Login</h2>
+  <p class="sub">WELCOME TO THE OCEAN</p>
+  <input type="text" id="u" placeholder="👤 Username">
+  <input type="password" id="p" placeholder="🔑 Password">
+  <button onclick="check()">DIVE IN</button>
   <p id="msg"></p>
 </div>
 <script>
 const canvas=document.getElementById('c');
 const ctx=canvas.getContext('2d');
 canvas.width=window.innerWidth;
-canvas.height=window.innerHeight;
-
-// Stars
-const stars=[];
-for(let i=0;i<150;i++){
-  stars.push({
-    x:Math.random()*canvas.width,
-    y:Math.random()*canvas.height,
-    r:Math.random()*1.5+0.5,
-    alpha:Math.random()
-  });
-}
-
-// Shooting stars
-const shootingStars=[];
-function createShootingStar(){
-  shootingStars.push({
-    x:Math.random()*canvas.width,
-    y:Math.random()*canvas.height*0.5,
-    len:Math.random()*150+80,
-    speed:Math.random()*10+8,
-    alpha:1
-  });
-}
-setInterval(createShootingStar,800);
-
-function animate(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  // Background
-  ctx.fillStyle='#0a0a1a';
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-
-  // Draw stars (twinkle)
-  stars.forEach(s=>{
-    s.alpha+=Math.random()*0.05-0.025;
-    s.alpha=Math.max(0.1,Math.min(1,s.alpha));
-    ctx.beginPath();
-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fillStyle=rgba(255,255,255,${s.alpha});
-    ctx.fill();
-  });
-
-  // Draw shooting stars
-  for(let i=shootingStars.length-1;i>=0;i--){
-    const s=shootingStars[i];
-    const grad=ctx.createLinearGradient(s.x,s.y,s.x+s.len,s.y+s.len);
-    grad.addColorStop(0,rgba(255,255,255,0));
-    grad.addColorStop(1,rgba(255,255,255,${s.alpha}));
-    ctx.beginPath();
-    ctx.moveTo(s.x,s.y);
-    ctx.lineTo(s.x+s.len,s.y+s.len);
-    ctx.strokeStyle=grad;
-    ctx.lineWidth=2;
-    ctx.stroke();
-    s.x+=s.speed;
-    s.y+=s.speed;
-    s.alpha-=0.02;
-    if(s.alpha<=0)shootingStars.splice(i,1);
-  }
-
-  requestAnimationFrame(animate);
-}
-animate();
-
-window.addEventListener('resize',()=>{
-  canvas.width=window.innerWidth;
-  canvas.height=window.innerHeight;
-});
-
-function check(){
-  var u=document.getElementById('u').value;
-  var p=document.getElementById('p').value;
-  var m=document.getElementById('msg');
-  if(u==='admin'&&p==='1234'){m.style.color='#90EE90';m.textContent='✅ Login Successful!';}
-  else{m.style.color='#FF6B6B';m.textContent='❌ Invalid Credentials!';}
-}
-</script>
-</body>
-</html>
+canv
